@@ -1,0 +1,57 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# Function to handle issuing of the book
+def issue_book():
+    # This is where the logic to issue a book would go
+    # For now, we will just simulate issuing a book and show a success message
+    book_name = book_name_entry.get()
+    user_email = email_entry.get()
+
+    if book_name:
+        messagebox.showinfo("Success", f"Book '{book_name}' successfully issued to {user_email}!")
+        root.destroy()  # Close the issue book window
+    else:
+        messagebox.showerror("Error", "Please enter a book name to issue.")
+
+# Setting up the GUI for Issue Book page
+root = tk.Tk()
+root.title("Issue Book")
+
+# Background setup (if you have an image for the background)
+# bg_image = Image.open("background.jpg")
+# bg_image = bg_image.resize((root.winfo_screenwidth(), root.winfo_screenheight()), Image.LANCZOS)
+# bg_photo = ImageTk.PhotoImage(bg_image)
+# bg_label = tk.Label(root, image=bg_photo)
+# bg_label.place(relwidth=1, relheight=1)
+
+# Frame for book details
+frame = tk.Frame(root, bg="white", bd=2)
+frame.place(relx=0.5, rely=0.5, anchor="center", width=400, height=300)
+
+# Title Label
+title_label = tk.Label(frame, text="Issue a Book", font=("Arial", 16, "bold"), bg="white")
+title_label.pack(pady=10)
+
+# Book Name Entry
+book_name_label = tk.Label(frame, text="Enter Book Name:", font=("Arial", 12), bg="white")
+book_name_label.pack(pady=5)
+book_name_entry = tk.Entry(frame, font=("Arial", 12), width=30)
+book_name_entry.pack(pady=5)
+
+# User Email Entry (To be passed from the main user dashboard)
+email_label = tk.Label(frame, text="User Email:", font=("Arial", 12), bg="white")
+email_label.pack(pady=5)
+email_entry = tk.Entry(frame, font=("Arial", 12), width=30)
+email_entry.insert(0, "Enter User Email Here")  # Just as an example; in practice, use passed user email
+email_entry.pack(pady=5)
+
+# Issue Button
+issue_button = tk.Button(frame, text="Issue Book", font=("Arial", 14), bg="green", fg="white", command=issue_book)
+issue_button.pack(pady=20)
+
+# Close Button
+close_button = tk.Button(frame, text="Close", font=("Arial", 14), bg="red", fg="white", command=root.destroy)
+close_button.pack(pady=10)
+
+root.mainloop()
